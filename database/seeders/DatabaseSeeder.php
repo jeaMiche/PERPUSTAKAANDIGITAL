@@ -6,44 +6,55 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Buku;
+use App\Models\Anggota;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
- 
-        User::create([
+        $admin = User::create([
             'nama_lengkap' => 'Administrator',
             'username'     => 'admin',
-            'nis'          => '000000',
-            'kelas'        => '-',
-            'alamat'       => 'Sekolah',    
             'password'     => Hash::make('admin123'),
             'role'         => 'admin',
             'status'       => 'aktif',
         ]);
 
+        Anggota::create([
+            'id_user' => $admin->id_user,
+            'nis'     => '000000',
+            'kelas'   => '-',
+            'alamat'  => 'Sekolah',
+        ]);
 
-        User::create([
+        $siswa1 = User::create([
             'nama_lengkap' => 'jeamichell',
             'username'     => 'jeyam',
-            'nis'          => '123456',
-            'kelas'        => 'XII IPA 1',
-            'alamat'       => 'Jl. Mawar No. 10, Yogyakarta',
             'password'     => Hash::make('jeam1022'),
             'role'         => 'siswa',
             'status'       => 'nonaktif',
         ]);
 
-        User::create([
+        Anggota::create([
+            'id_user' => $siswa1->id_user,
+            'nis'     => '123456',
+            'kelas'   => 'XII IPA 1',
+            'alamat'  => 'Jl. Mawar No. 10, Yogyakarta',
+        ]);
+
+        $siswa2 = User::create([
             'nama_lengkap' => 'maheswara',
             'username'     => 'mahes',
-            'nis'          => '123457',
-            'kelas'        => 'XI IPS 2',
-            'alamat'       => 'Jl. Melati No. 5, Yogyakarta',
             'password'     => Hash::make('mahes0101'),
             'role'         => 'siswa',
             'status'       => 'aktif',
+        ]);
+
+        Anggota::create([
+            'id_user' => $siswa2->id_user,
+            'nis'     => '123457',
+            'kelas'   => 'XI IPS 2',
+            'alamat'  => 'Jl. Melati No. 5, Yogyakarta',
         ]);
 
         $buku = [

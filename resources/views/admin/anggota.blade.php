@@ -530,7 +530,6 @@
         </div>
     </div>
 
-    {{-- Modal Tambah --}}
     <div id="modal-tambah" class="modal">
         <div class="modal-content">
             <form action="{{ route('admin.anggota.store') }}" method="POST">
@@ -539,12 +538,12 @@
 
                 <div class="form-group">
                     <label>Nama Lengkap</label>
-                    <input type="text" name="nama_lengkap" class="form-control" placeholder="Contoh: Budi Santoso"
+                    <input type="text" name="nama_lengkap" class="form-control"
                         required>
                 </div>
                 <div class="form-group">
                     <label>Username</label>
-                    <input type="text" name="username" class="form-control" placeholder="budisnt" required>
+                    <input type="text" name="username" class="form-control" required>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
@@ -578,7 +577,6 @@
         </div>
     </div>
 
-    {{-- Modal Edit --}}
     <div id="modal-edit" class="modal">
         <div class="modal-content">
             <form id="form-edit" method="POST">

@@ -65,9 +65,7 @@
             letter-spacing: -.02em;
         }
 
-        .nav-logo-text span {
-            color: var(--accent);
-        }
+        .nav-logo-text span { color: var(--accent); }
 
         .nav-link {
             font-size: .72rem;
@@ -81,15 +79,8 @@
             transition: var(--trans);
         }
 
-        .nav-link:hover {
-            color: var(--ink);
-            background: var(--cream);
-        }
-
-        .nav-link.active {
-            color: var(--ink);
-            background: var(--cream);
-        }
+        .nav-link:hover { color: var(--ink); background: var(--cream); }
+        .nav-link.active { color: var(--ink); background: var(--cream); }
 
         .nav-right {
             display: flex;
@@ -110,9 +101,7 @@
             position: relative;
         }
 
-        .nav-user:hover {
-            border-color: var(--ink);
-        }
+        .nav-user:hover { border-color: var(--ink); }
 
         .nav-user-avatar {
             width: 28px;
@@ -129,27 +118,10 @@
             flex-shrink: 0;
         }
 
-        .nav-user-name {
-            font-size: .78rem;
-            font-weight: 600;
-            color: var(--ink);
-        }
+        .nav-user-name { font-size: .78rem; font-weight: 600; color: var(--ink); }
+        .nav-user-role { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+        .nav-chevron { color: var(--muted); font-size: .9rem; transition: transform .2s; }
 
-        .nav-user-role {
-            font-size: .6rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: var(--muted);
-        }
-
-        .nav-chevron {
-            color: var(--muted);
-            font-size: .9rem;
-            transition: transform .2s;
-        }
-
-        /* DROPDOWN */
         .nav-dropdown {
             position: absolute;
             top: calc(100% + .6rem);
@@ -159,14 +131,12 @@
             border-radius: 1.1rem;
             padding: .5rem;
             min-width: 180px;
-            box-shadow: 0 12px 32px rgba(15, 14, 13, .1);
+            box-shadow: 0 12px 32px rgba(15,14,13,.1);
             display: none;
             z-index: 100;
         }
 
-        .nav-dropdown.show {
-            display: block;
-        }
+        .nav-dropdown.show { display: block; }
 
         .nav-dropdown-item {
             display: flex;
@@ -187,34 +157,13 @@
             font-family: 'DM Sans', sans-serif;
         }
 
-        .nav-dropdown-item:hover {
-            background: var(--cream);
-        }
+        .nav-dropdown-item:hover { background: var(--cream); }
+        .nav-dropdown-item ion-icon { font-size: 1rem; color: var(--muted); }
+        .nav-dropdown-divider { height: 1px; background: var(--sand); margin: .4rem 0; }
+        .nav-dropdown-item.danger { color: var(--accent); }
+        .nav-dropdown-item.danger ion-icon { color: var(--accent); }
+        .nav-dropdown-item.danger:hover { background: #fdecea; }
 
-        .nav-dropdown-item ion-icon {
-            font-size: 1rem;
-            color: var(--muted);
-        }
-
-        .nav-dropdown-divider {
-            height: 1px;
-            background: var(--sand);
-            margin: .4rem 0;
-        }
-
-        .nav-dropdown-item.danger {
-            color: var(--accent);
-        }
-
-        .nav-dropdown-item.danger ion-icon {
-            color: var(--accent);
-        }
-
-        .nav-dropdown-item.danger:hover {
-            background: #fdecea;
-        }
-
-        /* ROLE BADGE */
         .role-badge {
             font-size: .55rem;
             font-weight: 700;
@@ -224,19 +173,9 @@
             border-radius: 99px;
         }
 
-        .role-admin {
-            background: #fdecea;
-            color: var(--accent);
-            border: 1px solid #f5c0bb;
-        }
+        .role-admin { background: #fdecea; color: var(--accent); border: 1px solid #f5c0bb; }
+        .role-siswa { background: #e6f5f2; color: var(--teal); border: 1px solid #b8e0d9; }
 
-        .role-siswa {
-            background: #e6f5f2;
-            color: var(--teal);
-            border: 1px solid #b8e0d9;
-        }
-
-        /* HAMBURGER */
         .hamburger {
             display: none;
             width: 36px;
@@ -252,13 +191,8 @@
             transition: var(--trans);
         }
 
-        .hamburger:hover {
-            background: var(--ink);
-            color: #fff;
-            border-color: var(--ink);
-        }
+        .hamburger:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-        /* MOBILE MENU */
         .mobile-menu {
             display: none;
             border-top: 1px solid var(--sand);
@@ -266,9 +200,7 @@
             background: var(--paper);
         }
 
-        .mobile-menu.open {
-            display: block;
-        }
+        .mobile-menu.open { display: block; }
 
         .mobile-nav-link {
             display: flex;
@@ -284,46 +216,17 @@
             margin-bottom: .25rem;
         }
 
-        .mobile-nav-link:hover {
-            background: var(--cream);
-        }
+        .mobile-nav-link:hover { background: var(--cream); }
+        .mobile-nav-link ion-icon { font-size: 1rem; color: var(--muted); }
+        .mobile-divider { height: 1px; background: var(--sand); margin: .75rem 0; }
 
-        .mobile-nav-link ion-icon {
-            font-size: 1rem;
-            color: var(--muted);
-        }
-
-        .mobile-divider {
-            height: 1px;
-            background: var(--sand);
-            margin: .75rem 0;
-        }
-
-        .mobile-user-info {
-            padding: .5rem .9rem;
-            margin-bottom: .5rem;
-        }
-
-        .mobile-user-name {
-            font-weight: 700;
-            font-size: .9rem;
-            color: var(--ink);
-        }
-
-        .mobile-user-sub {
-            font-size: .72rem;
-            color: var(--muted);
-            margin-top: .1rem;
-        }
+        .mobile-user-info { padding: .5rem .9rem; margin-bottom: .5rem; }
+        .mobile-user-name { font-weight: 700; font-size: .9rem; color: var(--ink); }
+        .mobile-user-sub { font-size: .72rem; color: var(--muted); margin-top: .1rem; }
 
         @media(max-width: 640px) {
-            .nav-desktop {
-                display: none;
-            }
-
-            .hamburger {
-                display: flex;
-            }
+            .nav-desktop { display: none !important; }
+            .hamburger { display: flex; }
         }
     </style>
 
@@ -356,9 +259,22 @@
                 @endif
 
                 @if(Auth::user()->role == 'admin')
-                    <a href="{{ route('buku.index') }}" class="nav-link {{ request()->routeIs('buku.*') ? 'active' : '' }}">
+                    <a href="{{ route('buku.index') }}"
+                        class="nav-link {{ request()->routeIs('buku.*') ? 'active' : '' }}">
                         <ion-icon name="book-outline" style="vertical-align:middle;margin-right:.25rem;"></ion-icon>
                         Kelola Buku
+                    </a>
+
+                    <a href="{{ route('admin.anggota') }}"
+                        class="nav-link {{ request()->routeIs('admin.anggota*') ? 'active' : '' }}">
+                        <ion-icon name="people-outline" style="vertical-align:middle;margin-right:.25rem;"></ion-icon>
+                        Kelola Anggota
+                    </a>
+
+                    <a href="{{ route('admin.pinjaman') }}"
+                        class="nav-link {{ request()->routeIs('admin.pinjaman') ? 'active' : '' }}">
+                        <ion-icon name="swap-horizontal-outline" style="vertical-align:middle;margin-right:.25rem;"></ion-icon>
+                        Peminjaman
                     </a>
                 @endif
             </div>
@@ -377,8 +293,7 @@
 
                 <div class="nav-dropdown" id="userDropdown">
                     <div style="padding:.5rem .9rem .75rem; border-bottom:1px solid var(--sand); margin-bottom:.4rem;">
-                        <div style="font-size:.78rem;font-weight:700;color:var(--ink);">{{ Auth::user()->nama_lengkap }}
-                        </div>
+                        <div style="font-size:.78rem;font-weight:700;color:var(--ink);">{{ Auth::user()->nama_lengkap }}</div>
                         <div style="margin-top:.3rem;">
                             <span class="role-badge {{ Auth::user()->role == 'admin' ? 'role-admin' : 'role-siswa' }}">
                                 {{ Auth::user()->role }}
@@ -436,6 +351,12 @@
             <a href="{{ route('buku.index') }}" class="mobile-nav-link">
                 <ion-icon name="book-outline"></ion-icon> Kelola Buku
             </a>
+            <a href="{{ route('admin.anggota') }}" class="mobile-nav-link">
+                <ion-icon name="people-outline"></ion-icon> Kelola Anggota
+            </a>
+            <a href="{{ route('admin.pinjaman') }}" class="mobile-nav-link">
+                <ion-icon name="swap-horizontal-outline"></ion-icon> Peminjaman
+            </a>
         @endif
 
         <div class="mobile-divider"></div>
@@ -447,15 +368,14 @@
         <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
             @csrf
             <button type="submit" class="mobile-nav-link"
-                style="width: 100%; border: none; background: none; color: var(--accent);">
-                <ion-icon name="log-out-outline" style="color: var(--accent);"></ion-icon>
+                style="width:100%; border:none; background:none; color:var(--accent);">
+                <ion-icon name="log-out-outline" style="color:var(--accent);"></ion-icon>
                 <span>Logout</span>
             </button>
         </form>
     </div>
 
     <script>
-        // Dropdown toggle
         const btn = document.getElementById('userDropdownBtn');
         const dropdown = document.getElementById('userDropdown');
         if (btn && dropdown) {
@@ -466,7 +386,6 @@
             document.addEventListener('click', () => dropdown.classList.remove('show'));
         }
 
-        // Hamburger toggle
         const hamburger = document.getElementById('hamburgerBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         if (hamburger && mobileMenu) {

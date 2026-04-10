@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Buku;
 use App\Models\User;
+use App\Models\Buku;
 use App\Models\Peminjaman;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,13 +17,13 @@ class DashboardController extends Controller
         $buku = Buku::when($search, function ($query) use ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('judul_buku', 'like', '%' . $search . '%')
-                  ->orWhere('pengarang', 'like', '%' . $search . '%');
+                    ->orWhere('pengarang', 'like', '%' . $search . '%');
             });
         })->get();
 
         $stats = [
-            'total_buku'  => Buku::count(),
-            'total_stok'  => Buku::sum('stok'),
+            'total_buku' => Buku::count(),
+            'total_stok' => Buku::sum('stok'),
             'total_siswa' => User::where('role', 'siswa')->count(),
         ];
 
@@ -34,9 +34,9 @@ class DashboardController extends Controller
     {
         if (Auth::user()->role == 'admin') {
             $stats = [
-                'total_buku'   => Buku::count(),
-                'total_stok'   => Buku::sum('stok'),
-                'total_siswa'  => User::where('role', 'siswa')->count(),
+                'total_buku' => Buku::count(),
+                'total_stok' => Buku::sum('stok'),
+                'total_siswa' => User::where('role', 'siswa')->count(),
                 'pinjam_aktif' => Peminjaman::where('status', 'dipinjam')->count(),
             ];
             return view('dashboard', compact('stats'));
@@ -47,7 +47,7 @@ class DashboardController extends Controller
         $buku = Buku::when($search, function ($query) use ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('judul_buku', 'like', '%' . $search . '%')
-                  ->orWhere('pengarang', 'like', '%' . $search . '%');
+                    ->orWhere('pengarang', 'like', '%' . $search . '%');
             });
         })->get();
 
@@ -90,9 +90,11 @@ class DashboardController extends Controller
             ->orderBy('updated_at', 'desc')
             ->get();
 
-        return view('admin.pinjaman-aktif', compact('data', 'riwayat'));
-    }
+        $siswaList = User::where('role', 'siswa')->orderBy('nama_lengkap')->get();
+        $bukuList = Buku::where('stok', '>', 0)->orderBy('judul_buku')->get();
 
+        return view('admin.pinjaman-aktif', compact('data', 'riwayat', 'siswaList', 'bukuList'));
+    }
     public function statsStok()
     {
         $buku = Buku::select('id_buku', 'judul_buku', 'pengarang', 'stok')

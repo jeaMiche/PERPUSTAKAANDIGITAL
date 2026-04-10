@@ -28,6 +28,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function anggota()
+    {
+        return $this->hasOne(Anggota::class, 'id_user', 'id_user');
+    }
     protected function casts(): array
     {
         return [

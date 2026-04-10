@@ -35,8 +35,12 @@ Route::middleware('auth')->group(function () {
     Route::resource('buku', BukuController::class);
 
     Route::post('/peminjaman', [PeminjamanController::class, 'store'])->name('peminjaman.store');
-    Route::patch('/peminjaman/{id}', [PeminjamanController::class, 'kembali'])->name('peminjaman.kembali');
+
     Route::get('/peminjaman/riwayat', [PeminjamanController::class, 'riwayat'])->name('peminjaman.riwayat');
+    Route::get('/peminjaman/create', [PeminjamanController::class, 'create'])->name('peminjaman.create');
+    Route::patch('/peminjaman/kembali/{id}', [PeminjamanController::class, 'kembali'])->name('peminjaman.kembali');
+    Route::patch('/peminjaman/{id}', [PeminjamanController::class, 'update'])->name('peminjaman.update');
+    Route::delete('/peminjaman/{id}', [PeminjamanController::class, 'destroy'])->name('peminjaman.destroy');
 });
 
 require __DIR__ . '/auth.php';

@@ -388,7 +388,6 @@
                     @endif
                 </div>
 
-                {{-- Akun --}}
                 <div class="section-divider"><span>Info Akun</span></div>
 
                 <div class="form-group">
