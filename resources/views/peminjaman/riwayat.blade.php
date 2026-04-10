@@ -360,6 +360,7 @@
 
             <div class="section-rule"><span>riwayat peminjaman</span></div>
 
+
             <div class="table-card">
                 <div class="overflow-x-auto">
                     <table class="book-table">
@@ -399,7 +400,8 @@
                                     <td>
                                         <div class="flex items-center justify-end gap-2">
                                             @if($p->status == 'dipinjam')
-                                                <form action="{{ route('peminjaman.kembali', $p->id_pinjam) }}" method="POST">
+                                                <form action="{{ route('peminjaman.kembali', $p->id_peminjaman) }}"
+                                                    method="POST">
                                                     @csrf @method('PATCH')
                                                     <button type="submit" class="btn-return" title="Kembalikan Cepat"
                                                         style="background: var(--teal); color: white;">
@@ -408,15 +410,15 @@
                                                 </form>
 
                                                 <button type="button"
-                                                    onclick="openEdit('{{ $p->id_pinjam }}', '{{ $p->id_buku }}', '{{ $p->status }}')"
+                                                    onclick="openEdit('{{ $p->id_peminjaman }}', '{{ $p->id_buku }}', '{{ $p->status }}')"
                                                     class="btn-return" style="background: var(--cream); color: var(--gold);"
                                                     title="Edit / Ganti Buku">
                                                     <ion-icon name="create-outline"></ion-icon>
                                                 </button>
                                             @endif
 
-                                            <form action="{{ route('peminjaman.destroy', $p->id_pinjam) }}" method="POST"
-                                                onsubmit="return confirm('Hapus riwayat ini?')">
+                                            <form action="{{ route('peminjaman.destroy', $p->id_peminjaman) }}"
+                                                method="POST" onsubmit="return confirm('Hapus riwayat ini?')">
                                                 @csrf @method('DELETE')
                                                 <button type="submit" class="btn-return" title="Hapus">
                                                     <ion-icon name="trash-outline"></ion-icon>

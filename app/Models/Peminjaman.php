@@ -7,8 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Peminjaman extends Model
 {
     protected $table = 'peminjaman';
-    protected $primaryKey = 'id_pinjam';
-    protected $fillable = ['id_user', 'id_buku', 'tgl_pinjam', 'tgl_kembali', 'status'];
+    protected $primaryKey = 'id_peminjaman';
+
+    protected $fillable = [
+        'id_anggota',
+        'id_buku',
+        'tgl_pinjam',
+        'tgl_kembali',
+        'status',
+    ];
     public function siswa()
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');

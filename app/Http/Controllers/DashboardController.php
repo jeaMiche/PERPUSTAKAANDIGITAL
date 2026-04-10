@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Buku;
 use App\Models\Peminjaman;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -102,5 +103,20 @@ class DashboardController extends Controller
             ->get();
 
         return view('admin.stok-buku', compact('buku'));
+    }
+
+    public function exportPdf()
+    {
+        if (Auth::user()->role !== 'admin') {
+            abort(403);
+        }
+
+        $peminjaman = Peminjaman::with(['buku', 'anggota', 'anggota.user'])
+            ->orderBy('tgl_pinjam', 'desc')
+            ->get();
+
+        $pdf = Pdf::loadView('peminjaman.pdf', compact('peminjaman'));
+
+        return $pdf->download('riwayat-peminjaman.pdf');
     }
 }
