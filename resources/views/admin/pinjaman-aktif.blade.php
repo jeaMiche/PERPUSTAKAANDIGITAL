@@ -538,18 +538,18 @@
 
             @if(Auth::user()->role == 'admin')
                 <a href="{{ route('peminjaman.exportPdf') }}" style="
-                                            display: inline-flex;
-                                            align-items: center;
-                                            gap: .4rem;
-                                            background: var(--accent);
-                                            color: white;
-                                            padding: .55rem 1rem;
-                                            border-radius: .75rem;
-                                            font-size: .75rem;
-                                            font-weight: 600;
-                                            text-decoration: none;
-                                            white-space: nowrap;
-                                        ">
+                                                display: inline-flex;
+                                                align-items: center;
+                                                gap: .4rem;
+                                                background: var(--accent);
+                                                color: white;
+                                                padding: .55rem 1rem;
+                                                border-radius: .75rem;
+                                                font-size: .75rem;
+                                                font-weight: 600;
+                                                text-decoration: none;
+                                                white-space: nowrap;
+                                            ">
                     <ion-icon name="document-outline"></ion-icon>
                     Export PDF
                 </a>
@@ -579,7 +579,7 @@
             <div class="toolbar">
                 <div class="search-box">
                     <ion-icon name="search-outline"></ion-icon>
-                    <input type="text" id="search-input" placeholder="Cari nama siswa atau judul buku…">
+                    <input type="text" id="search-input" placeholder="Cari nama user atau judul buku…">
                 </div>
                 <div class="filter-tabs">
                     <button class="filter-tab active" data-filter="all">Semua</button>
@@ -600,7 +600,7 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Siswa</th>
+                            <th>user</th>
                             <th>Judul Buku</th>
                             <th>Tgl Pinjam</th>
                             <th>Tgl Kembali</th>
@@ -613,12 +613,12 @@
                             @php
                                 $avColors = ['av-red', 'av-teal', 'av-gold', 'av-purple'];
                                 $av = $avColors[$i % 4];
-                                $namaAwal = strtoupper(substr($p->anggota->user->nama_lengkap ?? $p->anggota->user->username ?? '?', 0, 1));
+                                $namaAwal = strtoupper(substr($p->user->nama_lengkap ?? $p->user->username ?? '?', 0, 1));
                                 $isLate = $p->tgl_kembali && \Carbon\Carbon::parse($p->tgl_kembali)->startOfDay()->lt($today);
                                 $daysLate = $isLate ? (int) \Carbon\Carbon::parse($p->tgl_kembali)->startOfDay()->diffInDays($today) : 0;
                                 $statusKey = $isLate ? 'late' : 'ok';
                             @endphp
-                            <tr data-search="{{ strtolower(($p->siswa->nama_lengkap ?? $p->siswa->username ?? '') . ' ' . ($p->buku->judul_buku ?? '')) }}"
+                            <tr data-search="{{ strtolower(($p->user->nama_lengkap ?? $p->user->username ?? '') . ' ' . ($p->buku->judul_buku ?? '')) }}"
                                 data-status="{{ $statusKey }}">
                                 <td>{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</td>
                                 <td>
@@ -626,10 +626,10 @@
                                         <div class="av {{ $av }}">{{ $namaAwal }}</div>
                                         <div>
                                             <div style="font-weight:600;">
-                                                {{ $p->anggota->user->nama_lengkap ?? $p->anggota->user->username ?? '-' }}
+                                                {{ $p->user->nama_lengkap ?? $p->user->username ?? '-' }}
                                             </div>
                                             <div style="font-size:.7rem;color:var(--muted);">@
-                                                {{ $p->anggota->user->username ?? '-' }}
+                                                {{ $p->user->username ?? '-' }}
                                             </div>
                                         </div>
                                     </div>
@@ -652,12 +652,12 @@
                                 </td>
                                 <td>
                                     <div class="action-cell">
-                                        <button class="btn-icon btn-edit" title="Edit" onclick="openEditPinjaman({{ $p->id_peminjaman }}, {{ $p->anggota->id_user ?? '' }}, 
-                                                                        {{ $p->id_buku }},
-                                                                        '{{ $p->tgl_pinjam ? \Carbon\Carbon::parse($p->tgl_pinjam)->format('Y-m-d') : '' }}',
-                                                                        '{{ $p->tgl_kembali ? \Carbon\Carbon::parse($p->tgl_kembali)->format('Y-m-d') : '' }}',
-                                                                        '{{ $p->status }}'
-                                                                    )">
+                                        <button class="btn-icon btn-edit" title="Edit" onclick="openEditPinjaman({{ $p->id_peminjaman }}, {{ $p->id_user ?? '' }}, 
+                                                                            {{ $p->id_buku }},
+                                                                            '{{ $p->tgl_pinjam ? \Carbon\Carbon::parse($p->tgl_pinjam)->format('Y-m-d') : '' }}',
+                                                                            '{{ $p->tgl_kembali ? \Carbon\Carbon::parse($p->tgl_kembali)->format('Y-m-d') : '' }}',
+                                                                            '{{ $p->status }}'
+                                                                        )">
                                             <ion-icon name="create-outline"></ion-icon>
                                         </button>
                                         <form action="{{ route('peminjaman.destroy', $p->id_peminjaman) }}" method="POST"
@@ -687,7 +687,7 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Siswa</th>
+                            <th>Anggota</th>
                             <th>Judul Buku</th>
                             <th>Tgl Pinjam</th>
                             <th>Tgl Dikembalikan</th>
@@ -699,7 +699,8 @@
                             @php
                                 $avColors = ['av-red', 'av-teal', 'av-gold', 'av-purple'];
                                 $av = $avColors[$i % 4];
-                            $namaAwal = strtoupper(substr($p->anggota->user->nama_lengkap ?? $p->anggota->user->username ?? '?', 0, 1));                            @endphp
+                                $namaAwal = strtoupper(substr($p->user->nama_lengkap ?? $p->user->username ?? '?', 0, 1));                            
+                            @endphp
                             <tr>
                                 <td>{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</td>
                                 <td>
@@ -707,10 +708,10 @@
                                         <div class="av {{ $av }}">{{ $namaAwal }}</div>
                                         <div>
                                             <div style="font-weight:600;">
-                                                {{ $p->siswa->nama_lengkap ?? $p->siswa->username ?? '-' }}
+                                                {{ $p->user->nama_lengkap ?? $p->user->username ?? '-' }}
                                             </div>
                                             <div style="font-size:.7rem;color:var(--muted);">@
-                                                {{ $p->siswa->username ?? '-' }}
+                                                {{ $p->user->username ?? '-' }}
                                             </div>
                                         </div>
                                     </div>
@@ -743,10 +744,10 @@
                 <h3 class="modal-title">Tambah Peminjaman</h3>
 
                 <div class="form-group">
-                    <label>Siswa</label>
+                    <label>user</label>
                     <select name="id_user" class="form-control" required>
-                        <option value="" disabled selected>Pilih siswa...</option>
-                        @foreach($siswaList as $s)
+                        <option value="" disabled selected>Pilih Anggota...</option>
+                        @foreach($userList as $s)
                             <option value="{{ $s->id_user }}">{{ $s->nama_lengkap }} ({{ $s->username }})</option>
                         @endforeach
                     </select>
@@ -792,9 +793,9 @@
                 <h3 class="modal-title">Edit Peminjaman</h3>
 
                 <div class="form-group">
-                    <label>Siswa</label>
+                    <label>user</label>
                     <select id="ep-user" name="id_user" class="form-control" required>
-                        @foreach($siswaList as $s)
+                        @foreach($userList as $s)
                             <option value="{{ $s->id_user }}">{{ $s->nama_lengkap }} ({{ $s->username }})</option>
                         @endforeach
                     </select>

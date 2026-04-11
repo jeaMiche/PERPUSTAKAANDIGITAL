@@ -9,15 +9,14 @@ return new class extends Migration {
     {
         Schema::create('peminjaman', function (Blueprint $table) {
             $table->bigIncrements('id_peminjaman');
-            $table->unsignedBigInteger('id_anggota'); // Foreign key ke anggota
-            $table->unsignedBigInteger('id_buku');    // Foreign key ke buku
+            $table->unsignedBigInteger('id_user');  // ganti id_anggota -> id_user
+            $table->unsignedBigInteger('id_buku');
             $table->date('tgl_pinjam');
             $table->date('tgl_kembali');
-            $table->enum('status', ['dipinjam', 'kembali', 'hilang'])->default('dipinjam');
+            $table->enum('status', ['dipinjam', 'dikembalikan'])->default('dipinjam'); // sesuaikan enum
             $table->timestamps();
 
-            // Relasi
-            $table->foreign('id_anggota')->references('id_anggota')->on('anggota')->onDelete('cascade');
+            $table->foreign('id_user')->references('id_user')->on('users')->onDelete('cascade'); // relasi ke users
             $table->foreign('id_buku')->references('id_buku')->on('buku')->onDelete('cascade');
         });
     }

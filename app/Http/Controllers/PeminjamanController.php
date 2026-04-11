@@ -14,20 +14,23 @@ class PeminjamanController extends Controller
 {
     public function index()
     {
-        $data = Peminjaman::with(['anggota.user', 'buku'])
+        // Ganti 'anggota.user' menjadi 'user'
+        $data = Peminjaman::with(['user', 'buku'])
             ->where('status', 'dipinjam')
             ->orderBy('tgl_kembali')
             ->get();
 
-        $riwayat = Peminjaman::with(['anggota.user', 'buku'])
+        $riwayat = Peminjaman::with(['user', 'buku'])
             ->where('status', 'dikembalikan')
             ->orderBy('updated_at', 'desc')
             ->get();
 
-        $siswaList = User::where('role', 'siswa')->orderBy('nama_lengkap')->get();
+        $userList = User::where('role', 'siswa')->orderBy('nama_lengkap')->get();
         $bukuList = Buku::where('stok', '>', 0)->orderBy('judul_buku')->get();
 
-        return view('admin.pinjaman', compact('data', 'riwayat', 'siswaList', 'bukuList'));
+        return view('admin.pinjaman', compact('data', 'riwayat', 'userList', 'bukuList'));
+    
+
     }
 
     public function store(Request $request)
@@ -35,31 +38,27 @@ class PeminjamanController extends Controller
         $request->validate([
             'id_buku' => ['required', 'exists:buku,id_buku'],
             'durasi' => ['nullable', 'integer', 'min:1', 'max:3'],
-            'tgl_pinjam' => ['nullable', 'date'],
-            'tgl_kembali' => ['nullable', 'date'],
         ]);
 
         if ($request->filled('durasi')) {
             // Dashboard Siswa
             $tglPinjam = now()->toDateString();
             $tglKembali = now()->addDays((int) $request->durasi)->toDateString();
-
-            // Ambil id_anggota dari relasi user yang login
-            $idAnggota = Auth::user()->anggota->id_anggota;
+            $idUser = Auth::id(); // Langsung ambil ID user yang login
         } else {
             // Form Admin
             $request->validate([
-                'id_anggota' => ['required', 'exists:anggota,id_anggota'],
+                'id_user' => ['required', 'exists:users,id_user'], // Ganti id_anggota ke id_user
                 'tgl_pinjam' => ['required', 'date'],
                 'tgl_kembali' => ['required', 'date', 'after:tgl_pinjam'],
             ]);
             $tglPinjam = $request->tgl_pinjam;
             $tglKembali = $request->tgl_kembali;
-            $idAnggota = $request->id_anggota; // Namanya sudah sama sekarang
+            $idUser = $request->id_user;
         }
 
         Peminjaman::create([
-            'id_anggota' => $idAnggota,
+            'id_user' => $idUser, // Gunakan id_user
             'id_buku' => $request->id_buku,
             'tgl_pinjam' => $tglPinjam,
             'tgl_kembali' => $tglKembali,
@@ -77,18 +76,9 @@ class PeminjamanController extends Controller
 
     public function riwayat()
     {
-        $anggota = Auth::user()->anggota;
-
-        if (!$anggota) {
-            return view('peminjaman.riwayat', [
-                'peminjaman' => collect([]),
-                'daftarBuku' => Buku::where('stok', '>', 0)->get()
-            ]);
-        }
-
-        // Filter berdasarkan id_anggota, bukan id_user
+        // Langsung filter berdasarkan id_user yang sedang login
         $peminjaman = Peminjaman::with('buku')
-            ->where('id_anggota', $anggota->id_anggota)
+            ->where('id_user', Auth::id())
             ->orderBy('tgl_pinjam', 'desc')
             ->get();
 
@@ -99,10 +89,9 @@ class PeminjamanController extends Controller
 
     public function kembali($id)
     {
+        // Cek peminjaman berdasarkan id_user langsung
         $peminjaman = Peminjaman::where('id_peminjaman', $id)
-            ->whereHas('anggota', function ($query) {
-                $query->where('id_user', Auth::id());
-            })
+            ->where('id_user', Auth::id())
             ->firstOrFail();
 
         if ($peminjaman->status === 'dipinjam') {
@@ -122,7 +111,7 @@ class PeminjamanController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'id_anggota' => ['required'],
+            'id_user' => ['required'], // Ganti id_anggota ke id_user
             'id_buku' => ['required'],
             'tgl_pinjam' => ['required', 'date'],
             'tgl_kembali' => ['required', 'date'],
@@ -131,17 +120,15 @@ class PeminjamanController extends Controller
 
         $pinjaman = Peminjaman::where('id_peminjaman', $id)->firstOrFail();
 
-        // Jika status berubah jadi dikembalikan, tambah stok buku
         if ($pinjaman->status === 'dipinjam' && $request->status === 'dikembalikan') {
             Buku::where('id_buku', $pinjaman->id_buku)->increment('stok');
         }
 
-        // Jika status berubah dari dikembalikan ke dipinjam, kurangi stok
         if ($pinjaman->status === 'dikembalikan' && $request->status === 'dipinjam') {
             Buku::where('id_buku', $pinjaman->id_buku)->decrement('stok');
         }
 
-        $pinjaman->update($request->only(['id_anggota', 'id_buku', 'tgl_pinjam', 'tgl_kembali', 'status']));
+        $pinjaman->update($request->only(['id_user', 'id_buku', 'tgl_pinjam', 'tgl_kembali', 'status']));
 
         return redirect()->route('admin.pinjaman')->with('success', 'Peminjaman berhasil diperbarui!');
     }
@@ -150,7 +137,6 @@ class PeminjamanController extends Controller
     {
         $pinjaman = Peminjaman::where('id_peminjaman', $id)->firstOrFail();
 
-        // Kembalikan stok jika masih dipinjam
         if ($pinjaman->status === 'dipinjam') {
             Buku::where('id_buku', $pinjaman->id_buku)->increment('stok');
         }
@@ -166,7 +152,8 @@ class PeminjamanController extends Controller
             abort(403);
         }
 
-        $peminjaman = Peminjaman::with(['buku', 'anggota'])
+        // Ganti 'anggota' menjadi 'user'
+        $peminjaman = Peminjaman::with(['buku', 'user'])
             ->orderBy('tgl_pinjam', 'desc')
             ->get();
 

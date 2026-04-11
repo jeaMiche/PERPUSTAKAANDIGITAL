@@ -23,8 +23,8 @@ class DashboardController extends Controller
         })->get();
 
         $stats = [
-            'total_buku' => Buku::count(),
-            'total_stok' => Buku::sum('stok'),
+            'total_buku'  => Buku::count(),
+            'total_stok'  => Buku::sum('stok'),
             'total_siswa' => User::where('role', 'siswa')->count(),
         ];
 
@@ -35,9 +35,9 @@ class DashboardController extends Controller
     {
         if (Auth::user()->role == 'admin') {
             $stats = [
-                'total_buku' => Buku::count(),
-                'total_stok' => Buku::sum('stok'),
-                'total_siswa' => User::where('role', 'siswa')->count(),
+                'total_buku'   => Buku::count(),
+                'total_stok'   => Buku::sum('stok'),
+                'total_siswa'  => User::where('role', 'siswa')->count(),
                 'pinjam_aktif' => Peminjaman::where('status', 'dipinjam')->count(),
             ];
             return view('dashboard', compact('stats'));
@@ -54,7 +54,6 @@ class DashboardController extends Controller
 
         return view('dashboard', compact('buku'));
     }
-
 
     public function statsAnggota()
     {
@@ -76,7 +75,7 @@ class DashboardController extends Controller
     public function statsPinjaman()
     {
         $data = Peminjaman::with([
-            'siswa:id_user,nama_lengkap,username',
+            'user:id_user,nama_lengkap,username',  // ganti 'siswa' -> 'user'
             'buku:id_buku,judul_buku',
         ])
             ->where('status', 'dipinjam')
@@ -84,18 +83,19 @@ class DashboardController extends Controller
             ->get();
 
         $riwayat = Peminjaman::with([
-            'siswa:id_user,nama_lengkap,username',
+            'user:id_user,nama_lengkap,username',  // ganti 'siswa' -> 'user'
             'buku:id_buku,judul_buku',
         ])
             ->where('status', 'dikembalikan')
             ->orderBy('updated_at', 'desc')
             ->get();
 
-        $siswaList = User::where('role', 'siswa')->orderBy('nama_lengkap')->get();
+        $userList = User::where('role', 'siswa')->orderBy('nama_lengkap')->get(); // ganti $siswaList -> $userList
         $bukuList = Buku::where('stok', '>', 0)->orderBy('judul_buku')->get();
 
-        return view('admin.pinjaman-aktif', compact('data', 'riwayat', 'siswaList', 'bukuList'));
+        return view('admin.pinjaman-aktif', compact('data', 'riwayat', 'userList', 'bukuList'));
     }
+
     public function statsStok()
     {
         $buku = Buku::select('id_buku', 'judul_buku', 'pengarang', 'stok')
@@ -111,7 +111,7 @@ class DashboardController extends Controller
             abort(403);
         }
 
-        $peminjaman = Peminjaman::with(['buku', 'anggota', 'anggota.user'])
+        $peminjaman = Peminjaman::with(['buku', 'user'])  // ganti 'anggota', 'anggota.user' -> 'user'
             ->orderBy('tgl_pinjam', 'desc')
             ->get();
 

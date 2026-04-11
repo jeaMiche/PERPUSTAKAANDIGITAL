@@ -14,6 +14,11 @@ return new class extends Migration {
             $table->string('nama_lengkap');
             $table->enum('role', ['admin', 'siswa']); 
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
+            
+            $table->string('nis', 20)->unique()->nullable();
+            $table->string('kelas', 50)->nullable();
+            $table->text('alamat')->nullable();
+            
             $table->timestamps();
         });
     }

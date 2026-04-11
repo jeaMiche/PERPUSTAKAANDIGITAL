@@ -10,17 +10,18 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $primaryKey = 'id_user'; // ← tambahkan ini
+    protected $primaryKey = 'id_user';
 
     protected $fillable = [
         'nama_lengkap',
         'username',
-        'nis',
-        'kelas',
-        'alamat',
         'password',
         'role',
         'status',
+        // Tambahan kolom dari tabel anggota
+        'nis',
+        'kelas',
+        'alamat',
     ];
 
     protected $hidden = [
@@ -28,10 +29,15 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function anggota()
+    /**
+     * Relasi ke Peminjaman
+     * Karena sekarang user langsung berperan sebagai peminjam (anggota)
+     */
+    public function peminjaman()
     {
-        return $this->hasOne(Anggota::class, 'id_user', 'id_user');
+        return $this->hasMany(Peminjaman::class, 'id_user', 'id_user');
     }
+
     protected function casts(): array
     {
         return [
